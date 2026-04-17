@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titol}">Formulari Visita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4" th:text="${titol}">Formulari Visita</h1>
+        
+        <!-- Formulari -->
+        <div class="card">
+            <div class="card-body">
+                <form th:action="@{/visites/guardar}" th:object="${visita}" method="post">
+                    
+                    <!-- Camp ocult per l'ID (per actualitzacions) -->
+                    <input type="hidden" th:field="*{idVisita}">
+                    
+                    <!-- Nom del Pacient -->
+                    <div class="mb-3">
+                        <label for="nomPacient" class="form-label">Nom del Pacient *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               th:field="*{nomPacient}"
+                               th:classappend="${#fields.hasErrors('nomPacient')} ? 'is-invalid' : ''"
+                               id="nomPacient" 
+                               placeholder="Introdueix el nom del pacient"
+                               maxlength="40">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nomPacient')}" 
+                             th:errors="*{nomPacient}">Error</div>
+                    </div>
+                    
+                    <!-- Nom del Metge -->
+                    <div class="mb-3">
+                        <label for="nomMetge" class="form-label">Nom del Metge *</label>
+                        <input type="text" 
+                               class="form-control" 
+                               th:field="*{nomMetge}"
+                               th:classappend="${#fields.hasErrors('nomMetge')} ? 'is-invalid' : ''"
+                               id="nomMetge" 
+                               placeholder="Introdueix el nom del metge"
+                               maxlength="40">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nomMetge')}" 
+                             th:errors="*{nomMetge}">Error</div>
+                    </div>
+                    
+                    <!-- Data -->
+                    <div class="mb-3">
+                        <label for="data" class="form-label">Data de la Visita *</label>
+                        <input type="date" 
+                               class="form-control" 
+                               th:field="*{data}"
+                               th:classappend="${#fields.hasErrors('data')} ? 'is-invalid' : ''"
+                               id="data">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('data')}" 
+                             th:errors="*{data}">Error</div>
+                    </div>
+                    
+                    <!-- Diagnòstic -->
+                    <div class="mb-3">
+                        <label for="diagnostic" class="form-label">Diagnòstic *</label>
+                        <textarea class="form-control" 
+                                  th:field="*{diagnostic}"
+                                  th:classappend="${#fields.hasErrors('diagnostic')} ? 'is-invalid' : ''"
+                                  id="diagnostic" 
+                                  rows="4" 
+                                  placeholder="Introdueix el diagnòstic"
+                                  maxlength="250"></textarea>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('diagnostic')}" 
+                             th:errors="*{diagnostic}">Error</div>
+                        <small class="form-text text-muted">Màxim 250 caràcters</small>
+                    </div>
+                    
+                    <!-- Botons -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a th:href="@{/visites}" class="btn btn-secondary">Cancel·lar</a>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <p class="text-muted mt-3">* Camps obligatoris</p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

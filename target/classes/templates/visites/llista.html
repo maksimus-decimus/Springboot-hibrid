@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llista de Visites Mèdiques</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Gestió de Visites Mèdiques</h1>
+        
+        <!-- Missatges -->
+        <div th:if="${missatge}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <span th:text="${missatge}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        
+        <!-- Botó per crear nova visita -->
+        <div class="mb-3">
+            <a th:href="@{/visites/nova}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nova Visita
+            </a>
+        </div>
+        
+        <!-- Taula de visites -->
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Pacient</th>
+                        <th>Metge</th>
+                        <th>Data</th>
+                        <th>Diagnòstic</th>
+                        <th>Accions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="visita : ${visites}">
+                        <td th:text="${visita.idVisita}"></td>
+                        <td th:text="${visita.nomPacient}"></td>
+                        <td th:text="${visita.nomMetge}"></td>
+                        <td th:text="${#temporals.format(visita.data, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${#strings.abbreviate(visita.diagnostic, 50)}"></td>
+                        <td>
+                            <a th:href="@{/visites/veure/{id}(id=${visita.idVisita})}" 
+                               class="btn btn-info btn-sm" title="Veure">
+                                👁️
+                            </a>
+                            <a th:href="@{/visites/editar/{id}(id=${visita.idVisita})}" 
+                               class="btn btn-warning btn-sm" title="Editar">
+                                ✏️
+                            </a>
+                            <a th:href="@{/visites/eliminar/{id}(id=${visita.idVisita})}" 
+                               class="btn btn-danger btn-sm" 
+                               onclick="return confirm('Estàs segur que vols eliminar aquesta visita?')"
+                               title="Eliminar">
+                                🗑️
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(visites)}">
+                        <td colspan="6" class="text-center">No hi ha visites registrades</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Comptador de visites -->
+        <div class="mt-3">
+            <p class="text-muted">Total de visites: <strong th:text="${#lists.size(visites)}"></strong></p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

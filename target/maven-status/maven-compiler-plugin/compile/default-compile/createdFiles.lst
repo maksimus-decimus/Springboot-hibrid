@@ -1,0 +1,6 @@
+cat\exemple\visitesmediques\controller\VisitaMedicaController.class
+cat\exemple\visitesmediques\model\VisitaMedica.class
+cat\exemple\visitesmediques\service\VisitaMedicaService.class
+cat\exemple\visitesmediques\service\VisitaMedicaServiceImpl.class
+cat\exemple\visitesmediques\repository\VisitaMedicaRepository.class
+cat\exemple\visitesmediques\VisitesMediquesApplication.class
